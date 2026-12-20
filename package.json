@@ -1,0 +1,45 @@
+{
+  "name": "saveskew",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "verify": "npm run check && node cli/verify.ts",
+    "check": "npm test && npm run build",
+    "scan": "node cli/scan.ts",
+    "verify-history": "node cli/verify-history.ts",
+    "verify-repair": "node cli/verify-repair.ts",
+    "replay": "node cli/main.ts",
+    "evidence": "vitest run tests/evidence.test.ts --reporter=verbose --silent=false",
+    "e2e": "node tests/browser.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "1.92.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "js-yaml-327": "npm:js-yaml@3.2.7",
+    "js-yaml-330": "npm:js-yaml@3.3.0",
+    "js-yaml-331": "npm:js-yaml@3.3.1",
+    "js-yaml-340": "npm:js-yaml@3.4.0",
+    "js-yaml-341": "npm:js-yaml@3.4.1",
+    "playwright": "1.66.0",
+    "typescript": "6.0.3",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}

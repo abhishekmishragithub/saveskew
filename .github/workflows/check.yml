@@ -1,0 +1,23 @@
+name: Check SaveSkew
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run verify
+      - run: npm run scan -- --check 3.4.0
+      - name: Verify the patch preserves all three example projects
+        run: node cli/batch.ts examples/video.ts examples/projects /title '"Final cut"' --fixed

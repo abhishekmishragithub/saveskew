@@ -1,0 +1,65 @@
+{
+  "cases": 20,
+  "history": [
+    {
+      "sha": "2321c0b9d1e25f9b8e6202744bc601a4998fe27f",
+      "preserved": 20,
+      "change": ""
+    },
+    {
+      "sha": "8d0779c20a51bf3a9af604ed893182ba408ef5ab",
+      "preserved": 20,
+      "change": ""
+    },
+    {
+      "sha": "48f9b4369f2e35a938bb7ebbaa4cdbdd7843f482",
+      "preserved": 20,
+      "change": ""
+    },
+    {
+      "sha": "12532e6bddaabb4c09084c3c139912370e8e9f5a",
+      "preserved": 4,
+      "change": "REGRESSION"
+    },
+    {
+      "sha": "ad218842927bba07dd784ad61324ae619bce91d2",
+      "preserved": 4,
+      "change": ""
+    },
+    {
+      "sha": "e26fe9078e8879006fdc4be1f34983d084ccf114",
+      "preserved": 4,
+      "change": ""
+    },
+    {
+      "sha": "ac3850cbee4b5b6e144e015dc0561383f690a621",
+      "preserved": 4,
+      "change": ""
+    },
+    {
+      "sha": "7eb60e926411561f5632046f0127bbf887e98842",
+      "preserved": 4,
+      "change": ""
+    },
+    {
+      "sha": "1b8173b795f531ce4c330adcdcda72c4e12add65",
+      "preserved": 4,
+      "change": ""
+    },
+    {
+      "sha": "dbcffdecb2876149816f557f51697f6b68898232",
+      "preserved": 4,
+      "change": ""
+    },
+    {
+      "sha": "fee6e85e5643259bd7dca2c3f81c9d0744927f95",
+      "preserved": 4,
+      "change": ""
+    },
+    {
+      "sha": "3514bf06bb150b262a89ce3624d4a719d1dc5314",
+      "preserved": 20,
+      "change": "RECOVERY"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Field recording",
+  "tracks": [
+    {
+      "id": "main",
+      "durationMs": 12000,
+      "captions": [
+        { "startMs": 0, "endMs": 4100, "text": "Listen for the wind." }
+      ]
+    }
+  ]
+}

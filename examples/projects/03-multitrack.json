@@ -1,0 +1,13 @@
+{
+  "title": "City at night",
+  "tracks": [
+    { "id": "intro", "durationMs": 12000 },
+    {
+      "id": "interview",
+      "durationMs": 8000,
+      "captions": [
+        { "startMs": 500, "endMs": 3300, "text": "The first train arrives at five." }
+      ]
+    }
+  ]
+}

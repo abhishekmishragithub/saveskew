@@ -1,0 +1,198 @@
+[
+  {
+    "after": {
+      "title": "Final"
+    },
+    "before": {
+      "title": "Draft"
+    },
+    "mask": 0,
+    "route": "binary"
+  },
+  {
+    "after": {
+      "title": "Final"
+    },
+    "before": {
+      "title": "Draft"
+    },
+    "mask": 0,
+    "route": "json"
+  },
+  {
+    "after": {
+      "title": "Final",
+      "transcript": "All aboard."
+    },
+    "before": {
+      "title": "Draft",
+      "transcript": "All aboard."
+    },
+    "mask": 1,
+    "route": "binary"
+  },
+  {
+    "after": {
+      "title": "Final"
+    },
+    "before": {
+      "title": "Draft",
+      "transcript": "All aboard."
+    },
+    "mask": 1,
+    "route": "json"
+  },
+  {
+    "after": {
+      "language": "en",
+      "title": "Final"
+    },
+    "before": {
+      "language": "en",
+      "title": "Draft"
+    },
+    "mask": 2,
+    "route": "binary"
+  },
+  {
+    "after": {
+      "title": "Final"
+    },
+    "before": {
+      "language": "en",
+      "title": "Draft"
+    },
+    "mask": 2,
+    "route": "json"
+  },
+  {
+    "after": {
+      "language": "en",
+      "title": "Final",
+      "transcript": "All aboard."
+    },
+    "before": {
+      "language": "en",
+      "title": "Draft",
+      "transcript": "All aboard."
+    },
+    "mask": 3,
+    "route": "binary"
+  },
+  {
+    "after": {
+      "title": "Final"
+    },
+    "before": {
+      "language": "en",
+      "title": "Draft",
+      "transcript": "All aboard."
+    },
+    "mask": 3,
+    "route": "json"
+  },
+  {
+    "after": {
+      "rights": "Studio use only",
+      "title": "Final"
+    },
+    "before": {
+      "rights": "Studio use only",
+      "title": "Draft"
+    },
+    "mask": 4,
+    "route": "binary"
+  },
+  {
+    "after": {
+      "title": "Final"
+    },
+    "before": {
+      "rights": "Studio use only",
+      "title": "Draft"
+    },
+    "mask": 4,
+    "route": "json"
+  },
+  {
+    "after": {
+      "rights": "Studio use only",
+      "title": "Final",
+      "transcript": "All aboard."
+    },
+    "before": {
+      "rights": "Studio use only",
+      "title": "Draft",
+      "transcript": "All aboard."
+    },
+    "mask": 5,
+    "route": "binary"
+  },
+  {
+    "after": {
+      "title": "Final"
+    },
+    "before": {
+      "rights": "Studio use only",
+      "title": "Draft",
+      "transcript": "All aboard."
+    },
+    "mask": 5,
+    "route": "json"
+  },
+  {
+    "after": {
+      "language": "en",
+      "rights": "Studio use only",
+      "title": "Final"
+    },
+    "before": {
+      "language": "en",
+      "rights": "Studio use only",
+      "title": "Draft"
+    },
+    "mask": 6,
+    "route": "binary"
+  },
+  {
+    "after": {
+      "title": "Final"
+    },
+    "before": {
+      "language": "en",
+      "rights": "Studio use only",
+      "title": "Draft"
+    },
+    "mask": 6,
+    "route": "json"
+  },
+  {
+    "after": {
+      "language": "en",
+      "rights": "Studio use only",
+      "title": "Final",
+      "transcript": "All aboard."
+    },
+    "before": {
+      "language": "en",
+      "rights": "Studio use only",
+      "title": "Draft",
+      "transcript": "All aboard."
+    },
+    "mask": 7,
+    "route": "binary"
+  },
+  {
+    "after": {
+      "title": "Final"
+    },
+    "before": {
+      "language": "en",
+      "rights": "Studio use only",
+      "title": "Draft",
+      "transcript": "All aboard."
+    },
+    "mask": 7,
+    "route": "json"
+  }
+]

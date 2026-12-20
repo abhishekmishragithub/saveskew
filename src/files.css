@@ -1,0 +1,203 @@
+.audit-link {
+  color: var(--brand);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  margin-right: 10px;
+}
+.audit-link:hover {
+  text-decoration: underline;
+}
+.audit {
+  padding-bottom: 40px;
+}
+.inputs,
+.case {
+  padding: 24px;
+}
+.slots,
+.intent {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.slots h2 {
+  font-size: 16px;
+}
+.audit small {
+  margin-left: 7px;
+  color: var(--gray);
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: normal;
+}
+.file-slot {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--brand);
+  font-weight: 550;
+  font-size: 14px;
+  border: 1px dashed #a9a6dc;
+  background: #f8f8ff;
+  min-height: 106px;
+  border-radius: 11px;
+  padding: 14px;
+  margin: 12px 0 9px;
+}
+.file-slot svg {
+  flex-shrink: 0;
+}
+.file-slot span {
+  overflow-wrap: anywhere;
+}
+.file-slot input {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.file-slot:focus-within,
+.file-slot:hover {
+  outline: 2px solid var(--brand);
+}
+.file-slot.picked {
+  border-style: solid;
+  background: #f3f2ff;
+}
+.slots p,
+.slots summary {
+  font-size: 13px;
+  color: var(--gray);
+}
+.slots pre {
+  max-height: 200px;
+}
+.intent {
+  padding-top: 19px;
+  border-top: 1px solid var(--line);
+  margin-top: 20px;
+  align-items: end;
+  grid-template-columns: 1fr 1fr auto;
+}
+.intent label {
+  font-size: 14px;
+  font-weight: 550;
+  min-width: 0;
+}
+.intent input {
+  display: block;
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid #d9dce7;
+  border-radius: 9px;
+  margin-top: 9px;
+  font: 14px monospace;
+}
+.intent button {
+  min-height: 42px;
+  padding: 0 24px;
+}
+.audit .error,
+.privacy {
+  margin-top: 18px;
+}
+.privacy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.privacy svg {
+  width: 15px;
+  flex-shrink: 0;
+}
+.finding {
+  border-top: 1px solid var(--line);
+  padding: 6px 24px;
+  overflow-wrap: anywhere;
+}
+.finding summary {
+  color: var(--red);
+}
+.finding strong {
+  margin-left: 9px;
+  text-transform: capitalize;
+}
+.finding span {
+  color: var(--gray);
+  margin-left: 14px;
+}
+.finding > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  font-size: 13px;
+}
+.file-note,
+.explanation {
+  padding: 16px 24px;
+  font-size: 13px;
+}
+.more {
+  margin: 5px 24px;
+}
+.case {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+.case p {
+  margin-top: 6px;
+  max-width: 700px;
+}
+.case button {
+  white-space: nowrap;
+}
+.case button[aria-pressed='true'] {
+  color: var(--brand);
+  border-color: var(--brand);
+}
+@media (max-width: 800px) {
+  .slots,
+  .intent,
+  .finding > div {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .inputs,
+  .case {
+    padding: 16px;
+  }
+  .case {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .file-slot {
+    margin: 7px 0;
+    min-height: 54px;
+  }
+  .audit-link {
+    font-size: 12px;
+    margin-right: 2px;
+  }
+  .privacy {
+    align-items: flex-start;
+  }
+  .finding span {
+    display: block;
+    margin: 6px 0 0;
+  }
+  .file-note,
+  .finding,
+  .explanation {
+    padding-inline: 15px;
+  }
+}

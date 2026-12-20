@@ -1,0 +1,1110 @@
+{
+  "original": {
+    "title": "Draft",
+    "template": "\n\nSHIP TO\nNorth Pier\nBay 04"
+  },
+  "expected": {
+    "title": "Dispatch",
+    "template": "\n\nSHIP TO\nNorth Pier\nBay 04"
+  },
+  "summary": {
+    "runs": [
+      {
+        "version": "3.2.7",
+        "passed": 20,
+        "failed": 0,
+        "inconclusive": 0,
+        "results": [
+          {
+            "id": "1-0-0",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "1-1-0",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "1-2-0",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "1-3-0",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "1-4-0",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "1-0-1",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "1-1-1",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "1-2-1",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "1-3-1",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "1-4-1",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "3-0-0",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "3-1-0",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "3-2-0",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "3-3-0",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "3-4-0",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "3-0-1",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "3-1-1",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "3-2-1",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "3-3-1",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "3-4-1",
+            "status": "pass",
+            "paths": []
+          }
+        ]
+      },
+      {
+        "version": "3.3.0",
+        "passed": 4,
+        "failed": 16,
+        "inconclusive": 0,
+        "results": [
+          {
+            "id": "1-0-0",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "1-1-0",
+            "status": "fail",
+            "paths": [
+              "/template"
+            ]
+          },
+          {
+            "id": "1-2-0",
+            "status": "fail",
+            "paths": [
+              "/template"
+            ]
+          },
+          {
+            "id": "1-3-0",
+            "status": "fail",
+            "paths": [
+              "/template"
+            ]
+          },
+          {
+            "id": "1-4-0",
+            "status": "fail",
+            "paths": [
+              "/template"
+            ]
+          },
+          {
+            "id": "1-0-1",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "1-1-1",
+            "status": "fail",
+            "paths": [
+              "/template"
+            ]
+          },
+          {
+            "id": "1-2-1",
+            "status": "fail",
+            "paths": [
+              "/template"
+            ]
+          },
+          {
+            "id": "1-3-1",
+            "status": "fail",
+            "paths": [
+              "/template"
+            ]
+          },
+          {
+            "id": "1-4-1",
+            "status": "fail",
+            "paths": [
+              "/template"
+            ]
+          },
+          {
+            "id": "3-0-0",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "3-1-0",
+            "status": "fail",
+            "paths": [
+              "/template"
+            ]
+          },
+          {
+            "id": "3-2-0",
+            "status": "fail",
+            "paths": [
+              "/template"
+            ]
+          },
+          {
+            "id": "3-3-0",
+            "status": "fail",
+            "paths": [
+              "/template"
+            ]
+          },
+          {
+            "id": "3-4-0",
+            "status": "fail",
+            "paths": [
+              "/template"
+            ]
+          },
+          {
+            "id": "3-0-1",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "3-1-1",
+            "status": "fail",
+            "paths": [
+              "/template"
+            ]
+          },
+          {
+            "id": "3-2-1",
+            "status": "fail",
+            "paths": [
+              "/template"
+            ]
+          },
+          {
+            "id": "3-3-1",
+            "status": "fail",
+            "paths": [
+              "/template"
+            ]
+          },
+          {
+            "id": "3-4-1",
+            "status": "fail",
+            "paths": [
+              "/template"
+            ]
+          }
+        ]
+      },
+      {
+        "version": "3.3.1",
+        "passed": 4,
+        "failed": 16,
+        "inconclusive": 0,
+        "results": [
+          {
+            "id": "1-0-0",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "1-1-0",
+            "status": "fail",
+            "paths": [
+              "/template"
+            ]
+          },
+          {
+            "id": "1-2-0",
+            "status": "fail",
+            "paths": [
+              "/template"
+            ]
+          },
+          {
+            "id": "1-3-0",
+            "status": "fail",
+            "paths": [
+              "/template"
+            ]
+          },
+          {
+            "id": "1-4-0",
+            "status": "fail",
+            "paths": [
+              "/template"
+            ]
+          },
+          {
+            "id": "1-0-1",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "1-1-1",
+            "status": "fail",
+            "paths": [
+              "/template"
+            ]
+          },
+          {
+            "id": "1-2-1",
+            "status": "fail",
+            "paths": [
+              "/template"
+            ]
+          },
+          {
+            "id": "1-3-1",
+            "status": "fail",
+            "paths": [
+              "/template"
+            ]
+          },
+          {
+            "id": "1-4-1",
+            "status": "fail",
+            "paths": [
+              "/template"
+            ]
+          },
+          {
+            "id": "3-0-0",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "3-1-0",
+            "status": "fail",
+            "paths": [
+              "/template"
+            ]
+          },
+          {
+            "id": "3-2-0",
+            "status": "fail",
+            "paths": [
+              "/template"
+            ]
+          },
+          {
+            "id": "3-3-0",
+            "status": "fail",
+            "paths": [
+              "/template"
+            ]
+          },
+          {
+            "id": "3-4-0",
+            "status": "fail",
+            "paths": [
+              "/template"
+            ]
+          },
+          {
+            "id": "3-0-1",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "3-1-1",
+            "status": "fail",
+            "paths": [
+              "/template"
+            ]
+          },
+          {
+            "id": "3-2-1",
+            "status": "fail",
+            "paths": [
+              "/template"
+            ]
+          },
+          {
+            "id": "3-3-1",
+            "status": "fail",
+            "paths": [
+              "/template"
+            ]
+          },
+          {
+            "id": "3-4-1",
+            "status": "fail",
+            "paths": [
+              "/template"
+            ]
+          }
+        ]
+      },
+      {
+        "version": "3.4.0",
+        "passed": 20,
+        "failed": 0,
+        "inconclusive": 0,
+        "results": [
+          {
+            "id": "1-0-0",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "1-1-0",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "1-2-0",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "1-3-0",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "1-4-0",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "1-0-1",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "1-1-1",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "1-2-1",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "1-3-1",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "1-4-1",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "3-0-0",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "3-1-0",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "3-2-0",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "3-3-0",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "3-4-0",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "3-0-1",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "3-1-1",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "3-2-1",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "3-3-1",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "3-4-1",
+            "status": "pass",
+            "paths": []
+          }
+        ]
+      },
+      {
+        "version": "3.4.1",
+        "passed": 20,
+        "failed": 0,
+        "inconclusive": 0,
+        "results": [
+          {
+            "id": "1-0-0",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "1-1-0",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "1-2-0",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "1-3-0",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "1-4-0",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "1-0-1",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "1-1-1",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "1-2-1",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "1-3-1",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "1-4-1",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "3-0-0",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "3-1-0",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "3-2-0",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "3-3-0",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "3-4-0",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "3-0-1",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "3-1-1",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "3-2-1",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "3-3-1",
+            "status": "pass",
+            "paths": []
+          },
+          {
+            "id": "3-4-1",
+            "status": "pass",
+            "paths": []
+          }
+        ]
+      }
+    ],
+    "transitions": [
+      {
+        "id": "1-1-0",
+        "kind": "regression",
+        "from": "3.2.7",
+        "to": "3.3.0"
+      },
+      {
+        "id": "1-2-0",
+        "kind": "regression",
+        "from": "3.2.7",
+        "to": "3.3.0"
+      },
+      {
+        "id": "1-3-0",
+        "kind": "regression",
+        "from": "3.2.7",
+        "to": "3.3.0"
+      },
+      {
+        "id": "1-4-0",
+        "kind": "regression",
+        "from": "3.2.7",
+        "to": "3.3.0"
+      },
+      {
+        "id": "1-1-1",
+        "kind": "regression",
+        "from": "3.2.7",
+        "to": "3.3.0"
+      },
+      {
+        "id": "1-2-1",
+        "kind": "regression",
+        "from": "3.2.7",
+        "to": "3.3.0"
+      },
+      {
+        "id": "1-3-1",
+        "kind": "regression",
+        "from": "3.2.7",
+        "to": "3.3.0"
+      },
+      {
+        "id": "1-4-1",
+        "kind": "regression",
+        "from": "3.2.7",
+        "to": "3.3.0"
+      },
+      {
+        "id": "3-1-0",
+        "kind": "regression",
+        "from": "3.2.7",
+        "to": "3.3.0"
+      },
+      {
+        "id": "3-2-0",
+        "kind": "regression",
+        "from": "3.2.7",
+        "to": "3.3.0"
+      },
+      {
+        "id": "3-3-0",
+        "kind": "regression",
+        "from": "3.2.7",
+        "to": "3.3.0"
+      },
+      {
+        "id": "3-4-0",
+        "kind": "regression",
+        "from": "3.2.7",
+        "to": "3.3.0"
+      },
+      {
+        "id": "3-1-1",
+        "kind": "regression",
+        "from": "3.2.7",
+        "to": "3.3.0"
+      },
+      {
+        "id": "3-2-1",
+        "kind": "regression",
+        "from": "3.2.7",
+        "to": "3.3.0"
+      },
+      {
+        "id": "3-3-1",
+        "kind": "regression",
+        "from": "3.2.7",
+        "to": "3.3.0"
+      },
+      {
+        "id": "3-4-1",
+        "kind": "regression",
+        "from": "3.2.7",
+        "to": "3.3.0"
+      },
+      {
+        "id": "1-1-0",
+        "kind": "recovery",
+        "from": "3.3.1",
+        "to": "3.4.0"
+      },
+      {
+        "id": "1-2-0",
+        "kind": "recovery",
+        "from": "3.3.1",
+        "to": "3.4.0"
+      },
+      {
+        "id": "1-3-0",
+        "kind": "recovery",
+        "from": "3.3.1",
+        "to": "3.4.0"
+      },
+      {
+        "id": "1-4-0",
+        "kind": "recovery",
+        "from": "3.3.1",
+        "to": "3.4.0"
+      },
+      {
+        "id": "1-1-1",
+        "kind": "recovery",
+        "from": "3.3.1",
+        "to": "3.4.0"
+      },
+      {
+        "id": "1-2-1",
+        "kind": "recovery",
+        "from": "3.3.1",
+        "to": "3.4.0"
+      },
+      {
+        "id": "1-3-1",
+        "kind": "recovery",
+        "from": "3.3.1",
+        "to": "3.4.0"
+      },
+      {
+        "id": "1-4-1",
+        "kind": "recovery",
+        "from": "3.3.1",
+        "to": "3.4.0"
+      },
+      {
+        "id": "3-1-0",
+        "kind": "recovery",
+        "from": "3.3.1",
+        "to": "3.4.0"
+      },
+      {
+        "id": "3-2-0",
+        "kind": "recovery",
+        "from": "3.3.1",
+        "to": "3.4.0"
+      },
+      {
+        "id": "3-3-0",
+        "kind": "recovery",
+        "from": "3.3.1",
+        "to": "3.4.0"
+      },
+      {
+        "id": "3-4-0",
+        "kind": "recovery",
+        "from": "3.3.1",
+        "to": "3.4.0"
+      },
+      {
+        "id": "3-1-1",
+        "kind": "recovery",
+        "from": "3.3.1",
+        "to": "3.4.0"
+      },
+      {
+        "id": "3-2-1",
+        "kind": "recovery",
+        "from": "3.3.1",
+        "to": "3.4.0"
+      },
+      {
+        "id": "3-3-1",
+        "kind": "recovery",
+        "from": "3.3.1",
+        "to": "3.4.0"
+      },
+      {
+        "id": "3-4-1",
+        "kind": "recovery",
+        "from": "3.3.1",
+        "to": "3.4.0"
+      }
+    ]
+  },
+  "example": {
+    "runs": [
+      {
+        "version": "3.2.7",
+        "passed": 1,
+        "failed": 0,
+        "inconclusive": 0,
+        "results": [
+          {
+            "id": "label",
+            "status": "pass",
+            "paths": []
+          }
+        ]
+      },
+      {
+        "version": "3.3.0",
+        "passed": 0,
+        "failed": 1,
+        "inconclusive": 0,
+        "results": [
+          {
+            "id": "label",
+            "status": "fail",
+            "paths": [
+              "/template"
+            ]
+          }
+        ]
+      },
+      {
+        "version": "3.3.1",
+        "passed": 0,
+        "failed": 1,
+        "inconclusive": 0,
+        "results": [
+          {
+            "id": "label",
+            "status": "fail",
+            "paths": [
+              "/template"
+            ]
+          }
+        ]
+      },
+      {
+        "version": "3.4.0",
+        "passed": 1,
+        "failed": 0,
+        "inconclusive": 0,
+        "results": [
+          {
+            "id": "label",
+            "status": "pass",
+            "paths": []
+          }
+        ]
+      },
+      {
+        "version": "3.4.1",
+        "passed": 1,
+        "failed": 0,
+        "inconclusive": 0,
+        "results": [
+          {
+            "id": "label",
+            "status": "pass",
+            "paths": []
+          }
+        ]
+      }
+    ],
+    "transitions": [
+      {
+        "id": "label",
+        "kind": "regression",
+        "from": "3.2.7",
+        "to": "3.3.0"
+      },
+      {
+        "id": "label",
+        "kind": "recovery",
+        "from": "3.3.1",
+        "to": "3.4.0"
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "writer": "3.2.7",
+      "wire": "title: Dispatch\ntemplate: \"\\n\\nSHIP TO\\nNorth Pier\\nBay 04\"\n",
+      "cells": [
+        {
+          "reader": "3.2.7",
+          "status": "pass",
+          "template": "\n\nSHIP TO\nNorth Pier\nBay 04",
+          "applied": true,
+          "valid": true
+        },
+        {
+          "reader": "3.3.0",
+          "status": "pass",
+          "template": "\n\nSHIP TO\nNorth Pier\nBay 04",
+          "applied": true,
+          "valid": true
+        },
+        {
+          "reader": "3.3.1",
+          "status": "pass",
+          "template": "\n\nSHIP TO\nNorth Pier\nBay 04",
+          "applied": true,
+          "valid": true
+        },
+        {
+          "reader": "3.4.0",
+          "status": "pass",
+          "template": "\n\nSHIP TO\nNorth Pier\nBay 04",
+          "applied": true,
+          "valid": true
+        },
+        {
+          "reader": "3.4.1",
+          "status": "pass",
+          "template": "\n\nSHIP TO\nNorth Pier\nBay 04",
+          "applied": true,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "writer": "3.3.0",
+      "wire": "title: Dispatch\ntemplate: |-\n\n\n  SHIP TO\n  North Pier\n  Bay 04\n",
+      "cells": [
+        {
+          "reader": "3.2.7",
+          "status": "pass",
+          "template": "\n\nSHIP TO\nNorth Pier\nBay 04",
+          "applied": true,
+          "valid": true
+        },
+        {
+          "reader": "3.3.0",
+          "status": "fail",
+          "template": "SHIP TO\nNorth Pier\nBay 04",
+          "applied": true,
+          "valid": true
+        },
+        {
+          "reader": "3.3.1",
+          "status": "fail",
+          "template": "SHIP TO\nNorth Pier\nBay 04",
+          "applied": true,
+          "valid": true
+        },
+        {
+          "reader": "3.4.0",
+          "status": "pass",
+          "template": "\n\nSHIP TO\nNorth Pier\nBay 04",
+          "applied": true,
+          "valid": true
+        },
+        {
+          "reader": "3.4.1",
+          "status": "pass",
+          "template": "\n\nSHIP TO\nNorth Pier\nBay 04",
+          "applied": true,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "writer": "3.3.1",
+      "wire": "title: Dispatch\ntemplate: |-\n\n\n  SHIP TO\n  North Pier\n  Bay 04\n",
+      "cells": [
+        {
+          "reader": "3.2.7",
+          "status": "pass",
+          "template": "\n\nSHIP TO\nNorth Pier\nBay 04",
+          "applied": true,
+          "valid": true
+        },
+        {
+          "reader": "3.3.0",
+          "status": "fail",
+          "template": "SHIP TO\nNorth Pier\nBay 04",
+          "applied": true,
+          "valid": true
+        },
+        {
+          "reader": "3.3.1",
+          "status": "fail",
+          "template": "SHIP TO\nNorth Pier\nBay 04",
+          "applied": true,
+          "valid": true
+        },
+        {
+          "reader": "3.4.0",
+          "status": "pass",
+          "template": "\n\nSHIP TO\nNorth Pier\nBay 04",
+          "applied": true,
+          "valid": true
+        },
+        {
+          "reader": "3.4.1",
+          "status": "pass",
+          "template": "\n\nSHIP TO\nNorth Pier\nBay 04",
+          "applied": true,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "writer": "3.4.0",
+      "wire": "title: Dispatch\ntemplate: |-\n\n\n  SHIP TO\n  North Pier\n  Bay 04\n",
+      "cells": [
+        {
+          "reader": "3.2.7",
+          "status": "pass",
+          "template": "\n\nSHIP TO\nNorth Pier\nBay 04",
+          "applied": true,
+          "valid": true
+        },
+        {
+          "reader": "3.3.0",
+          "status": "fail",
+          "template": "SHIP TO\nNorth Pier\nBay 04",
+          "applied": true,
+          "valid": true
+        },
+        {
+          "reader": "3.3.1",
+          "status": "fail",
+          "template": "SHIP TO\nNorth Pier\nBay 04",
+          "applied": true,
+          "valid": true
+        },
+        {
+          "reader": "3.4.0",
+          "status": "pass",
+          "template": "\n\nSHIP TO\nNorth Pier\nBay 04",
+          "applied": true,
+          "valid": true
+        },
+        {
+          "reader": "3.4.1",
+          "status": "pass",
+          "template": "\n\nSHIP TO\nNorth Pier\nBay 04",
+          "applied": true,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "writer": "3.4.1",
+      "wire": "title: Dispatch\ntemplate: |-\n\n\n  SHIP TO\n  North Pier\n  Bay 04\n",
+      "cells": [
+        {
+          "reader": "3.2.7",
+          "status": "pass",
+          "template": "\n\nSHIP TO\nNorth Pier\nBay 04",
+          "applied": true,
+          "valid": true
+        },
+        {
+          "reader": "3.3.0",
+          "status": "fail",
+          "template": "SHIP TO\nNorth Pier\nBay 04",
+          "applied": true,
+          "valid": true
+        },
+        {
+          "reader": "3.3.1",
+          "status": "fail",
+          "template": "SHIP TO\nNorth Pier\nBay 04",
+          "applied": true,
+          "valid": true
+        },
+        {
+          "reader": "3.4.0",
+          "status": "pass",
+          "template": "\n\nSHIP TO\nNorth Pier\nBay 04",
+          "applied": true,
+          "valid": true
+        },
+        {
+          "reader": "3.4.1",
+          "status": "pass",
+          "template": "\n\nSHIP TO\nNorth Pier\nBay 04",
+          "applied": true,
+          "valid": true
+        }
+      ]
+    }
+  ],
+  "reduced": {
+    "value": "\n4",
+    "attempts": 10
+  }
+}
