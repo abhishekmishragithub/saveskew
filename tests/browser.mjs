@@ -35,6 +35,15 @@ try {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto(target)
     await page.getByText('2 blank lines lost').waitFor()
+    for (const [name, section] of [
+      ['Run this example', 'run-the-investigation'],
+      ['guide to testing your own releases', 'test-your-own-releases'],
+    ]) {
+      assert.equal(
+        await page.getByRole('link', { name }).getAttribute('href'),
+        'https://github.com/abhishekmishragithub/saveskew#' + section,
+      )
+    }
     await page.screenshot({
       path: join(dir, 'scan-' + width + '.png'),
       fullPage: true,

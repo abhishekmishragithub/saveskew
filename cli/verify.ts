@@ -26,6 +26,22 @@ function run(expected: number, ...args: string[]) {
   return r
 }
 const report = scanYaml()
+const example = JSON.parse(
+  run(0, 'cli/versions.ts', 'examples/yaml-releases.ts').stdout,
+)
+deepStrictEqual(example.transitions, [
+  { id: 'margin-2', kind: 'regression', from: '3.2.7', to: '3.3.0' },
+  { id: 'margin-2', kind: 'recovery', from: '3.3.1', to: '3.4.0' },
+])
+for (const [i, result] of example.runs.entries()) {
+  deepStrictEqual(result.results, [
+    { id: 'margin-0', status: 'pass', paths: [] },
+    i === 1 || i === 2
+      ? { id: 'margin-2', status: 'fail', paths: ['/template'] }
+      : { id: 'margin-2', status: 'pass', paths: [] },
+  ])
+}
+console.log('PASS js-yaml quickstart, zero-margin control and recovery')
 strictEqual(
   run(0, 'cli/scan.ts', '--json').stdout,
   read('evidence/release-scan.json'),

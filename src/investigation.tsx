@@ -132,7 +132,14 @@ export function InvestigationPage() {
           <h1>Release scan</h1>
           <p>
             Rename a shipping label. Check which versions of <b>js-yaml</b>{' '}
-            preserve the print layout.
+            preserve the print layout.{' '}
+            <a
+              href="https://github.com/abhishekmishragithub/saveskew#run-the-investigation"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Run this example <ExternalLink />
+            </a>
           </p>
         </div>
         <div className="lab-controls">
@@ -402,7 +409,15 @@ export function InvestigationPage() {
               documents the failure. This is a reproduction of a known bug.
             </p>
             <p>
-              Save the check in the repository root after{' '}
+              Follow the{' '}
+              <a
+                href="https://github.com/abhishekmishragithub/saveskew#test-your-own-releases"
+                target="_blank"
+                rel="noreferrer"
+              >
+                guide to testing your own releases <ExternalLink />
+              </a>{' '}
+              or save the check in the repository root after{' '}
               <code>npm ci --ignore-scripts</code>. The download uses this
               margin and each package’s own writer and reader, independent of
               the selected matrix cell.{' '}

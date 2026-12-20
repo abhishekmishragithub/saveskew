@@ -272,9 +272,15 @@
   margin: 8px 0;
   padding: 12px 15px;
 }
+.lab .intro a {
+  white-space: nowrap;
+  text-underline-offset: 3px;
+}
+.lab .intro a,
 .findings a {
   color: var(--brand);
 }
+.lab .intro a svg,
 .findings a svg {
   height: 12px;
   width: 12px;

@@ -2,12 +2,26 @@
 
 **Which release started losing data?** SaveSkew runs one intended edit across versions of your software, checks what survived, and gives you a test to keep in CI.
 
+[Try the live scan](https://abhishekmishragithub.github.io/saveskew/#scan) · [Compare two JSON files locally](https://abhishekmishragithub.github.io/saveskew/#files) · [Test your own releases](https://github.com/abhishekmishragithub/saveskew#test-your-own-releases) · [CI runs](https://github.com/abhishekmishragithub/saveskew/actions/workflows/check.yml)
+
 ## Run the investigation
 
-Use Node.js 24 and npm. Dependencies are pinned in the lockfile. No model, API key or account is needed at runtime.
+**In your browser** open the [shipping label](https://abhishekmishragithub.github.io/saveskew/#scan). Click **Verify fix with 3.4.0**. Watch the address move back down two lines while the saved YAML stays identical. Set **Top margin** to zero to see a case that passes on every release.
+
+**In a terminal** use Node.js 24 and npm. The [small example](examples/yaml-releases.ts) runs four real versions of [js-yaml](https://github.com/nodeca/js-yaml) on two generated labels. No model, API key or account is needed at runtime.
 
 ```sh
+git clone https://github.com/abhishekmishragithub/saveskew.git
+cd saveskew
 npm ci --ignore-scripts
+node cli/versions.ts examples/yaml-releases.ts
+```
+
+Look for `margin-2` in the JSON output. Only `/title` should change. Versions 3.3.0 and 3.3.1 also change `/template`, stripping two leading line breaks. The report shows a regression at 3.3.0 and a recovery at 3.4.0. The control, `margin-0`, passes throughout. The command exits 0 because the last version passes.
+
+To expand to five releases and 20 cases, verify the one-line repair and start the local site, run the following from the same checkout.
+
+```sh
 npm run scan
 npm run verify-repair
 npm run dev
@@ -55,11 +69,21 @@ The [complete release report](evidence/release-scan.json) includes actual saved 
 
 ## Test your own releases
 
+1. Start with the [js-yaml example](examples/yaml-releases.ts) for a serializer or the [video example](examples/versions.ts) for an editor. Copy the example into the same folder under a new name.
+2. Replace the imports with trusted local versions of your code. List them oldest first, ending with the candidate you want to ship. Each adapter validates the document, reads it, then saves and reopens the edited result. Use your own code for user data. The old YAML packages are for the generated labels only.
+3. Give each case a unique ID, a representative document and one intended edit. Include a control. For example, rename a video with captions and one without. Only the title should change.
+4. Run the command below with your file in place of `examples/versions.ts`. With the included example, `overwrite` drops `/tracks/0/captions` and `candidate` preserves both documents.
+
 ```sh
 node cli/versions.ts examples/versions.ts
 ```
 
-Copy [the suite](examples/versions.ts) and supply ordered, trusted local adapters for actual versions, plus cases with unique IDs, documents and edits. The [release scanner](src/releases.ts) checks each version and fixture, up to 10,000 pairs. It can catch one case breaking as another recovers. It skips comparisons across inconclusive runs. In CI the final candidate determines the exit status. A clean candidate exits 0, any mismatch exits 1, and an inconclusive candidate without mismatches exits 2. For the YAML demonstration, use `npm run scan -- --check 3.4.0` to gate a single version.
+Add the command to CI after installing dependencies. The [release scanner](src/releases.ts) checks each version and fixture, up to 10,000 pairs. It can catch one case breaking as another recovers. It skips comparisons across inconclusive runs. In CI the final candidate determines the exit status. A clean candidate exits 0, any mismatch exits 1, and an inconclusive candidate without mismatches exits 2. To try both outcomes with js-yaml, run these separately. The first intentionally exits 1 and the second exits 0.
+
+```sh
+npm run scan -- --check 3.3.1
+npm run scan -- --check 3.4.0
+```
 
 ## Try the replay lab
 
