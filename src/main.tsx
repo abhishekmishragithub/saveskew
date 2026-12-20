@@ -394,7 +394,8 @@ function App() {
             <div>
               <h1>Replay lab</h1>
               <p>
-                Find out what an older client drops when it saves a newer file.
+                Try a simulated older editor on a newer project. See which
+                fields survive a rename.
               </p>
             </div>
             <div className="picker">

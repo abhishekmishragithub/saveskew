@@ -2,6 +2,7 @@
 import { spawnSync } from 'node:child_process'
 import { deepStrictEqual, strictEqual, match, ok } from 'node:assert'
 import { existsSync, readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
 import { scanYaml, generateCases, codecs } from '../lab/yaml.ts'
 import { regressionFile } from '../lab/export.ts'
 
@@ -48,10 +49,43 @@ strictEqual(
 )
 strictEqual(regressionFile(report), read('examples/label-check.cjs'))
 const doc = read('README.md')
-for (const [, path] of doc.matchAll(/\]\(([^)]+)\)/g)) {
-  if (path && !path.startsWith('https://'))
-    ok(existsSync(path), 'Missing README target ' + path)
+for (const file of ['README.md', 'docs/guide.md']) {
+  for (const [, link] of read(file).matchAll(/\]\(([^)]+)\)/g)) {
+    if (!link) continue
+    const local = link.replace(
+      'https://github.com/abhishekmishragithub/saveskew#',
+      'README.md#',
+    )
+    if (local.startsWith('https://')) continue
+    const [path, anchor] = local.split('#')
+    const target = path ? join(dirname(file), path) : file
+    ok(existsSync(target), 'Missing documentation target ' + link)
+    if (anchor) {
+      const headings = read(target).matchAll(/^#+ (.+)$/gm)
+      ok(
+        Array.from(headings, (m) =>
+          m[1]!.toLowerCase().replaceAll(' ', '-'),
+        ).includes(anchor),
+        'Missing documentation heading ' + link,
+      )
+    }
+  }
 }
+const benchmark = JSON.parse(read('evidence/benchmark.json'))
+const samples: number[] = benchmark.samplesMs
+strictEqual(samples.length, 21)
+ok(samples.every((ms) => Number.isFinite(ms) && ms > 0))
+strictEqual(samples.toSorted((a, b) => a - b)[10], benchmark.medianMs)
+strictEqual(
+  benchmark.casesAcrossReleases,
+  report.summary.runs.flatMap((r) => r.results).length,
+)
+strictEqual(
+  benchmark.writerReaderPairs,
+  report.matrix.flatMap((r) => r.cells).length,
+)
+ok(doc.includes(benchmark.medianMs + ' ms'))
+console.log('PASS documentation targets and recorded benchmark arithmetic')
 for (const [i, codec] of codecs.entries()) {
   const release = report.summary.runs[i]!
   const version = codec.version

@@ -84,12 +84,20 @@
   font-size: 16px;
   gap: 8px;
 }
-.versions svg {
+.versions .release-pass svg,
+.versions .release-pass span {
   color: var(--green);
 }
 .lab .red,
-.versions .broken svg {
+.versions .release-fail svg,
+.versions .release-fail span {
   color: var(--red);
+}
+.versions button.release-fail {
+  background: #fff6f6;
+}
+.versions .release-fail strong {
+  color: #a91f2c;
 }
 .versions span {
   font-size: 12px;
@@ -101,6 +109,41 @@
 }
 .rail-note b {
   color: #24233e;
+}
+.full-suite {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 10px;
+}
+.full-suite summary {
+  margin: 0;
+  color: var(--gray);
+}
+.full-suite summary b,
+.full-suite summary::marker {
+  color: var(--brand);
+}
+.full-suite summary span {
+  float: right;
+}
+.full-suite p {
+  margin: 12px 0;
+  font-size: 13px;
+}
+.full-suite table {
+  font-size: 13px;
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.full-suite th,
+.full-suite td {
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.full-suite th:first-child {
+  text-align: left;
 }
 .compare,
 .investigation-detail {
@@ -207,7 +250,9 @@
   display: flex;
   gap: 7px;
   align-items: center;
-  font: 600 12px -apple-system, sans-serif;
+  font:
+    600 12px -apple-system,
+    sans-serif;
   padding-left: 8px;
   border-radius: 3px;
   margin-bottom: 2px;
@@ -397,6 +442,10 @@
   .versions button {
     padding-block: 9px;
   }
+  .full-suite {
+    margin-top: 8px;
+    padding-top: 7px;
+  }
   .paper-pair {
     padding-block: 12px;
   }
@@ -413,9 +462,14 @@
   .route-tabs a {
     font-size: 13px;
   }
-  .rail-note small,
+  .rail .row small,
   header .local {
     display: none;
+  }
+  .full-suite summary span {
+    display: block;
+    float: none;
+    margin-top: 4px;
   }
   .lab .intro {
     flex-direction: column;
@@ -478,7 +532,9 @@
     font-size: 10px;
     text-align: center;
   }
-  .rail-note {
+  .rail-note,
+  .full-suite summary,
+  .full-suite table {
     line-height: 1.5;
     font-size: 12px;
   }

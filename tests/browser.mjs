@@ -12,7 +12,10 @@ import { spawnSync } from 'node:child_process'
 import { join } from 'node:path'
 import { scanYaml } from '../lab/yaml.ts'
 import { regressionFile } from '../lab/export.ts'
-import { adapter as videoAdapter, document as sample } from '../examples/video.ts'
+import {
+  adapter as videoAdapter,
+  document as sample,
+} from '../examples/video.ts'
 import { replay } from '../src/engine.ts'
 import { reduce } from '../src/reduce.ts'
 import { testSource } from '../src/export.ts'
@@ -36,7 +39,7 @@ try {
     await page.goto(target)
     await page.getByText('2 blank lines lost').waitFor()
     for (const [name, section] of [
-      ['Run this example', 'run-the-investigation'],
+      ['GitHub guide', 'run-the-investigation'],
       ['guide to testing your own releases', 'test-your-own-releases'],
     ]) {
       assert.equal(
@@ -79,9 +82,58 @@ try {
     }
     await page.getByLabel('Top margin').selectOption('0')
     await page.getByText('Layout preserved').waitFor()
+    const releases = page.getByRole('group', {
+      name: 'Selected label by release',
+    })
+    const suite = page.locator('.full-suite')
+    const scores = ['20', '4', '4', '20', '20']
+    const versions = ['3.2.7', '3.3.0', '3.3.1', '3.4.0', '3.4.1']
+    async function verifySuite() {
+      await suite.locator('summary').click()
+      const rows = page
+        .getByRole('table', { name: 'All margins' })
+        .locator('tbody tr')
+      assert.deepEqual(
+        await rows.evaluateAll((list) =>
+          list.map((row) => Array.from(row.cells, (cell) => cell.textContent)),
+        ),
+        versions.map((v, i) => [
+          v,
+          scores[i],
+          String(20 - Number(scores[i])),
+          '0',
+        ]),
+      )
+      await suite.locator('summary').click()
+    }
+    await page
+      .getByText('With no top margin, all five releases preserve this label.')
+      .waitFor()
+    assert.equal(await releases.locator('.release-pass').count(), 5)
+    assert.equal(await releases.locator('.release-fail').count(), 0)
+    assert.equal(await page.locator('.grid-matrix .fail').count(), 0)
+    for (const version of versions) {
+      await releases.getByRole('button', { name: version + ' Intact' }).click()
+      await page.getByText('Reopened by ' + version).waitFor()
+      assert.equal(
+        await page.getByRole('status').innerText(),
+        'Layout preserved',
+      )
+    }
+    await verifySuite()
     assert.equal(await page.locator('.missing-line, .shift-arrow').count(), 0)
     await page.getByLabel('Top margin').selectOption('4')
     await page.getByText('4 blank lines lost').waitFor()
+    assert.deepEqual(
+      await releases.locator('.release-fail strong').allTextContents(),
+      ['3.3.0', '3.3.1'],
+    )
+    assert.equal(await page.locator('.grid-matrix .fail').count(), 8)
+    await verifySuite()
+    console.log(
+      width,
+      'Zero margin passes on all five releases. Full suite unchanged.',
+    )
     await page.getByText('SHIP TO moved from line 5 to line 1').waitFor()
     assert.equal(await page.locator('.missing-line').count(), 4)
     assert.equal(await page.locator('.shift-arrow').count(), 1)
@@ -105,6 +157,10 @@ try {
       await page.emulateMedia({ reducedMotion: 'no-preference' })
       await page.goto(link.href)
       await page.getByText('4 blank lines lost').waitFor()
+      const previous = await page.locator('.compare').elementHandle()
+      await button('Run scan').click()
+      await previous.waitForElementState('hidden')
+      await page.getByText('4 blank lines lost').waitFor()
       const saved = await page.locator('.wire pre').first().innerText()
       for (const [action, start, end] of [
         ['Verify fix with 3.4.0', shifted, expected],
@@ -114,9 +170,9 @@ try {
         assert.deepEqual(await positions(), [expected, start])
         await button(action).click()
         const middle = await moving.evaluate(async (label) => {
-          const motion = label.getAnimations().find(
-            (animation) => animation.transitionProperty === 'transform',
-          )
+          const motion = label
+            .getAnimations()
+            .find((animation) => animation.transitionProperty === 'transform')
           if (!motion) throw Error('Missing address movement')
           motion.pause()
           motion.currentTime = motion.effect.getTiming().duration / 2
@@ -129,7 +185,9 @@ try {
         assert.deepEqual(await positions(), [expected, end])
         assert.equal(await page.locator('.wire pre').first().innerText(), saved)
       }
-      console.log('Verified four-line motion in both directions with identical YAML.')
+      console.log(
+        'Verified four-line motion in both directions with identical YAML.',
+      )
       await page.emulateMedia({ reducedMotion: 'reduce' })
     }
     await button('Writer 3.4.1, reader 3.2.7, pass').click()
@@ -153,7 +211,7 @@ try {
     await button('Edit JSON').click()
     const input = page.getByLabel('Source JSON', { exact: true })
     const original = JSON.parse(await input.inputValue())
-    assert.deepEqual(original,sample)
+    assert.deepEqual(original, sample)
     original.tracks[0].captions[0].text = 'A test from the browser'
     await input.fill('{bad')
     await button('Apply & replay').click()
@@ -183,7 +241,7 @@ try {
         output.includes('A test from the browser') &&
           output.includes('Renamed by reviewer'),
       )
-      await writeFile(test,output,{flag:'wx'})
+      await writeFile(test, output, { flag: 'wx' })
       try {
         await mkdir(join(dir, 'examples'))
         const adapter = join(dir, 'examples/video.ts')
@@ -258,6 +316,9 @@ try {
       quality: 12,
     })
     await page.getByLabel('Intended path').fill('/name')
+    await page.getByLabel('Expected value').fill('South')
+    await button('Compare files').click()
+    await page.getByText(/Put text in double quotes/).waitFor()
     await page.getByLabel('Expected value').fill('"South"')
     await button('Compare files').click()
     await page.getByText('2 unexpected differences').waitFor()

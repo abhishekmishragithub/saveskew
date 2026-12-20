@@ -27,6 +27,56 @@ function leadingLines(text: string) {
   return text.match(/^\n*/)?.[0].length ?? 0
 }
 
+function FullSuite({
+  runs,
+  control,
+}: {
+  runs: Investigation['summary']['runs']
+  control: boolean
+}) {
+  const cases = runs[0]!.results.length
+  const failures = runs.filter((run) => run.failed > 0)
+  return (
+    <details className="full-suite">
+      <summary>
+        <b>All margins</b> · {cases} test cases per release
+        <span>
+          {control
+            ? 'View results for other margins'
+            : failures
+                .map((r) => r.version + ' failed ' + r.failed + ' of ' + cases)
+                .join(' · ')}
+        </span>
+      </summary>
+      <p>
+        The cards above follow one label. This table checks two label designs
+        with 0–4 leading blank lines, each with and without a final newline.
+        Changing the top margin leaves this suite unchanged.
+      </p>
+      <table aria-label="All margins">
+        <thead>
+          <tr>
+            <th scope="col">Release</th>
+            <th scope="col">Passed</th>
+            <th scope="col">Failed</th>
+            <th scope="col">Unclear</th>
+          </tr>
+        </thead>
+        <tbody>
+          {runs.map((run) => (
+            <tr key={run.version}>
+              <th scope="row">{run.version}</th>
+              <td>{run.passed}</td>
+              <td>{run.failed}</td>
+              <td>{run.inconclusive}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </details>
+  )
+}
+
 function Print({
   reader,
   text,
@@ -117,7 +167,7 @@ export function InvestigationPage() {
       }
       const first =
         data.example.transitions.find((t) => t.kind === 'regression')?.to ??
-        data.matrix[1]!.writer
+        data.matrix[0]!.writer
       setRead(first)
       setWrite(first)
       setReport(data)
@@ -152,16 +202,16 @@ export function InvestigationPage() {
     <main className="wrap lab">
       <section className="intro row">
         <div>
-          <h1>Release scan</h1>
+          <h1>Catch silent data loss before you ship</h1>
           <p>
-            Rename a shipping label. Check which versions of <b>js-yaml</b>{' '}
-            preserve the print layout.{' '}
+            Replay one edit across releases. See what else changed and test the
+            fix.{' '}
             <a
               href="https://github.com/abhishekmishragithub/saveskew#run-the-investigation"
               target="_blank"
               rel="noreferrer"
             >
-              Run this example <ExternalLink />
+              GitHub guide <ExternalLink />
             </a>
           </p>
         </div>
@@ -195,42 +245,64 @@ export function InvestigationPage() {
           <section className="panel rail">
             <div className="row">
               <h2>
-                js-yaml <span>across five releases</span>
+                js-yaml <span>· Rename a shipping label</span>
               </h2>
-              <small>20 generated cases per release</small>
+              <small>Select a release to try its writer and reader.</small>
             </div>
-            <div className="versions">
-              {report.summary.runs.map((r) => (
-                <button
-                  key={r.version}
-                  className={r.failed ? 'broken' : ''}
-                  onClick={() => {
-                    setWrite(r.version)
-                    setRead(r.version)
-                  }}
-                  aria-pressed={r.version === read && r.version === write}
-                >
-                  <strong>
-                    {r.failed ? <CircleX /> : <CircleCheck />}
-                    {r.version}
-                  </strong>
-                  <span>
-                    {r.passed}/{r.results.length} preserved
-                  </span>
-                </button>
-              ))}
+            <div
+              className="versions"
+              role="group"
+              aria-label="Selected label by release"
+            >
+              {report.example.runs.map((r) => {
+                const state = r.results[0]!.status
+                return (
+                  <button
+                    key={r.version}
+                    className={'release-' + state}
+                    onClick={() => {
+                      setWrite(r.version)
+                      setRead(r.version)
+                    }}
+                    aria-pressed={r.version === read && r.version === write}
+                  >
+                    <strong>
+                      {state === 'fail' ? (
+                        <CircleX />
+                      ) : state === 'pass' ? (
+                        <CircleCheck />
+                      ) : (
+                        <Minus />
+                      )}
+                      {r.version}
+                    </strong>
+                    <span>
+                      {state === 'fail'
+                        ? 'Changed'
+                        : state === 'pass'
+                          ? 'Intact'
+                          : 'Unclear'}
+                    </span>
+                  </button>
+                )
+              })}
             </div>
             <div className="rail-note">
               {first && fixed ? (
                 <span>
-                  First failing release tested <b>{first}</b> · First passing
-                  release after it <b>{fixed}</b> for this label
+                  This label first changed in <b>{first}</b> and was preserved
+                  again in <b>{fixed}</b>.
                 </span>
               ) : (
-                <span>Control label preserved across all five releases.</span>
+                <span>
+                  With no top margin, all five releases preserve this label.
+                </span>
               )}
-              <small>Choose a release to replay its own output.</small>
             </div>
+            <FullSuite
+              runs={report.summary.runs}
+              control={expectedLine === 1}
+            />
           </section>
           <section className="panel compare">
             <div className="paper-pair">
@@ -249,7 +321,9 @@ export function InvestigationPage() {
               </h2>
               <p className={'line-change ' + (bad ? 'red' : 'green')}>
                 {bad ? (
-                  <>SHIP TO moved from line {expectedLine} to line {actualLine}</>
+                  <>
+                    SHIP TO moved from line {expectedLine} to line {actualLine}
+                  </>
                 ) : (
                   <>SHIP TO matches on line {actualLine}</>
                 )}
@@ -357,9 +431,9 @@ export function InvestigationPage() {
               <pre>{JSON.stringify(cell.template)}</pre>
               {report.reduced && (
                 <p>
-                  Reduced failing input{' '}
-                  <code>{JSON.stringify(report.reduced.value)}</code> after{' '}
-                  {report.reduced.attempts} deletion attempts.
+                  Even <code>{JSON.stringify(report.reduced.value)}</code>{' '}
+                  reproduces the bug. The characters <code>{'\\n'}</code>{' '}
+                  represent a line break.
                 </p>
               )}
             </div>
@@ -416,7 +490,7 @@ export function InvestigationPage() {
             </details>
           </section>
           <section className="panel findings">
-            <h2>Reproduce it outside SaveSkew</h2>
+            <h2>Keep a regression test</h2>
             <p>
               These historical releases run in your browser on generated labels.
               The{' '}
@@ -438,18 +512,15 @@ export function InvestigationPage() {
               >
                 guide to testing your own releases <ExternalLink />
               </a>{' '}
-              or save the check in the repository root after{' '}
-              <code>npm ci --ignore-scripts</code>. The download uses this
-              margin and each package’s own writer and reader, independent of
-              the selected matrix cell.{' '}
+              or save <code>label-check.cjs</code> in the SaveSkew checkout
+              after <code>npm ci --ignore-scripts</code>. The test uses the
+              selected margin and each package’s own writer and reader.{' '}
               {lines === 0
                 ? 'Both commands should pass for this zero-margin control.'
                 : 'Expect the first command to fail and the second to pass.'}
             </p>
             <pre>
-              {
-                'node label-check.cjs 3.3.1\nnode label-check.cjs 3.4.0\nnpm run verify-repair'
-              }
+              {'node label-check.cjs 3.3.1\nnode label-check.cjs 3.4.0'}
             </pre>
             <div className="actions">
               <button

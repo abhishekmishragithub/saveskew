@@ -168,7 +168,13 @@ export function Files() {
         audit(files.Before.doc, files.After.doc, edit, files.Checkpoint?.doc),
       )
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Cannot compare these files.')
+      const message =
+        e instanceof Error ? e.message : 'Cannot compare these files.'
+      setError(
+        message === 'Invalid JSON syntax.'
+          ? 'Enter a JSON value. Put text in double quotes, like "Final".'
+          : message,
+      )
     }
   }
   function sample(route: string) {
