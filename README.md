@@ -6,7 +6,7 @@
 
 ## Run the investigation
 
-**In your browser** open the [shipping label](https://abhishekmishragithub.github.io/saveskew/#scan). Click **Verify fix with 3.4.0**. Watch the address move back down two lines while the saved YAML stays identical. Set **Top margin** to zero to see a case that passes on every release.
+**In your browser** open the [four-line example](https://abhishekmishragithub.github.io/saveskew/?margin=4#scan). The red rows mark the blank lines the reader skipped. Click **Verify fix with 3.4.0**. Watch SHIP TO move from line 1 back to line 5 while the saved YAML stays identical. Click **Reproduce loss** to replay the failure. Set **Top margin** to zero to see a case that passes on every release. The default scan starts with two blank lines.
 
 **In a terminal** use Node.js 24 and npm. The [small example](examples/yaml-releases.ts) runs four real versions of [js-yaml](https://github.com/nodeca/js-yaml) on two generated labels. No model, API key or account is needed at runtime.
 

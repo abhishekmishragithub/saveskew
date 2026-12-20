@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import {
   Check,
   CircleCheck,
@@ -7,6 +7,7 @@ import {
   ExternalLink,
   RotateCw,
   ArrowRight,
+  Minus,
   FileCode2,
   Play,
 } from 'lucide-react'
@@ -22,39 +23,57 @@ function download(name: string, contents: string) {
   a.click()
   setTimeout(() => URL.revokeObjectURL(a.href), 1000)
 }
+function leadingLines(text: string) {
+  return text.match(/^\n*/)?.[0].length ?? 0
+}
+
 function Print({
-  label,
+  reader,
   text,
-  unusual,
+  lost,
 }: {
-  label: string
+  reader?: string
   text: string
-  unusual?: boolean
+  lost: number
 }) {
-  const lines = text.split('\n')
-  const blanks = text.match(/^\n*/)?.[0].length ?? 0
+  const blanks = leadingLines(text)
+  const address = text.slice(blanks).split('\n')
+  const state = lost ? (reader ? 'shifted' : 'expected') : 'matched'
   return (
-    <div className="print">
+    <div
+      className={'print ' + state}
+      style={{ '--blanks': blanks, '--lost': lost } as CSSProperties}
+    >
       <div className="paper-caption">
-        <b>{label}</b>
-        <span className={unusual ? 'red' : ''}>
-          {blanks} blank {blanks === 1 ? 'line' : 'lines'}
-        </span>
+        <b>{reader ? 'Reopened by ' + reader : 'Expected'}</b>
+        <span>Line {blanks + 1}</span>
       </div>
       <div className="paper">
         <div className="paper-top">
           <span>DISPATCH</span>
           <i />
         </div>
-        {Array.from({ length: 7 }, (_, i) => (
-          <div
-            key={i}
-            className={'print-line ' + (lines[i] === 'SHIP TO' ? 'ship' : '')}
-          >
-            <small>{i + 1}</small>
-            {lines[i] || '\u00a0'}
+        <div className="label-body">
+          {Array.from({ length: 7 }, (_, i) => (
+            <div className="print-line" key={i}>
+              <small aria-hidden="true">{i + 1}</small>
+              {i < blanks && (
+                <span className={i < lost ? 'missing-line' : 'kept-line'}>
+                  {i < lost ? <Minus /> : <Check />}
+                  Blank line
+                </span>
+              )}
+            </div>
+          ))}
+          <div className="label-address">
+            {address.map((line, i) => (
+              <div key={i}>{line}</div>
+            ))}
           </div>
-        ))}
+          {state === 'shifted' && (
+            <i className="shift-arrow" aria-hidden="true" />
+          )}
+        </div>
         <div className="paper-bottom">SS-004 &nbsp; / &nbsp; NORTH PIER</div>
       </div>
     </div>
@@ -62,7 +81,10 @@ function Print({
 }
 
 export function InvestigationPage() {
-  const [lines, setLines] = useState(2)
+  const [lines, setLines] = useState(() => {
+    const margin = new URLSearchParams(window.location.search).get('margin')
+    return margin && /^[0-4]$/.test(margin) ? Number(margin) : 2
+  })
   const [attempt, restart] = useState(0)
   const [report, setReport] = useState<Investigation | null>(null)
   const [error, setError] = useState('')
@@ -122,8 +144,9 @@ export function InvestigationPage() {
   const fixed = report?.example.transitions.find(
     (t) => t.kind === 'recovery',
   )?.to
-  const lost =
-    report && cell ? report.expected.template.length - cell.template.length : 0
+  const expectedLine = 1 + leadingLines(report?.expected.template ?? '')
+  const actualLine = 1 + leadingLines(cell?.template ?? '')
+  const lost = expectedLine - actualLine
   const bad = cell?.status === 'fail'
   return (
     <main className="wrap lab">
@@ -211,12 +234,8 @@ export function InvestigationPage() {
           </section>
           <section className="panel compare">
             <div className="paper-pair">
-              <Print label="Expected" text={report.expected.template} />
-              <Print
-                label={'Reopened by ' + read}
-                text={cell.template}
-                unusual={bad}
-              />
+              <Print text={report.expected.template} lost={lost} />
+              <Print reader={read} text={cell.template} lost={lost} />
             </div>
             <div className="diagnosis">
               <div className="trace">
@@ -228,10 +247,12 @@ export function InvestigationPage() {
                   ? lost + ' blank ' + (lost === 1 ? 'line lost' : 'lines lost')
                   : 'Layout preserved'}
               </h2>
-              <p>
-                {bad
-                  ? 'The title changed as requested, but the address moved up. The parsed document still passes validation.'
-                  : 'The renamed label matches the expected document, including its leading line breaks.'}
+              <p className={'line-change ' + (bad ? 'red' : 'green')}>
+                {bad ? (
+                  <>SHIP TO moved from line {expectedLine} to line {actualLine}</>
+                ) : (
+                  <>SHIP TO matches on line {actualLine}</>
+                )}
               </p>
               <div className="checkline">
                 <Check /> /title <span>Draft → Dispatch</span>

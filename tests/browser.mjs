@@ -79,8 +79,59 @@ try {
     }
     await page.getByLabel('Top margin').selectOption('0')
     await page.getByText('Layout preserved').waitFor()
+    assert.equal(await page.locator('.missing-line, .shift-arrow').count(), 0)
     await page.getByLabel('Top margin').selectOption('4')
     await page.getByText('4 blank lines lost').waitFor()
+    await page.getByText('SHIP TO moved from line 5 to line 1').waitFor()
+    assert.equal(await page.locator('.missing-line').count(), 4)
+    assert.equal(await page.locator('.shift-arrow').count(), 1)
+    const address = page.locator('.label-address')
+    const positions = () =>
+      address.evaluateAll((labels) =>
+        labels.map((label) => label.getBoundingClientRect().top + scrollY),
+      )
+    const [expected, shifted] = await positions()
+    const step = await page.locator('.print-line').first().boundingBox()
+    assert.equal(expected - shifted, 4 * step.height)
+    await button('Verify fix with 3.4.0').click()
+    await page.getByText('SHIP TO matches on line 5').waitFor()
+    assert.deepEqual(await positions(), [expected, expected])
+    assert.equal(await page.locator('.kept-line').count(), 8)
+    assert.equal(await page.locator('.missing-line, .shift-arrow').count(), 0)
+    if (width === 1350) {
+      const link = new URL(target)
+      link.searchParams.set('margin', '4')
+      link.hash = 'scan'
+      await page.emulateMedia({ reducedMotion: 'no-preference' })
+      await page.goto(link.href)
+      await page.getByText('4 blank lines lost').waitFor()
+      const saved = await page.locator('.wire pre').first().innerText()
+      for (const [action, start, end] of [
+        ['Verify fix with 3.4.0', shifted, expected],
+        ['Reproduce loss', expected, shifted],
+      ]) {
+        const moving = address.last()
+        assert.deepEqual(await positions(), [expected, start])
+        await button(action).click()
+        const middle = await moving.evaluate(async (label) => {
+          const motion = label.getAnimations().find(
+            (animation) => animation.transitionProperty === 'transform',
+          )
+          if (!motion) throw Error('Missing address movement')
+          motion.pause()
+          motion.currentTime = motion.effect.getTiming().duration / 2
+          const y = label.getBoundingClientRect().top + scrollY
+          motion.play()
+          await motion.finished
+          return y
+        })
+        assert(shifted < middle && middle < expected)
+        assert.deepEqual(await positions(), [expected, end])
+        assert.equal(await page.locator('.wire pre').first().innerText(), saved)
+      }
+      console.log('Verified four-line motion in both directions with identical YAML.')
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+    }
     await button('Writer 3.4.1, reader 3.2.7, pass').click()
     await page.getByText('Layout preserved').waitFor()
     await page.getByRole('link', { name: 'Replay lab' }).click()
